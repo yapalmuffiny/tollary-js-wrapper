@@ -1,4 +1,4 @@
-import { APIError, Wrapper } from "tollary-js-wrapper";
+import { APIError, Wrapper } from "@zerodev-ca/tollary-js-wrapper";
 
 const wrapper = new Wrapper();
 await wrapper.init(process.env.TOLLARY_TOKEN);

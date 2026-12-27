@@ -1,4 +1,4 @@
-import { Wrapper } from "tollary-js-wrapper";
+import { Wrapper } from "@zerodev-ca/tollary-js-wrapper";
 
 const wrapper = new Wrapper();
 await wrapper.init(process.env.TOLLARY_TOKEN);

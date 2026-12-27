@@ -1,7 +1,7 @@
 {
-    "name": "tollary-js-wrapper",
+    "name": "@zerodev-ca/tollary-js-wrapper",
     "version": "1.0.0",
-    "description": "Node.js wrapper for the Tollary API",
+    "description": "Unofficial Node.js wrapper for the Tollary API",
     "type": "module",
     "exports": {
         "types": "./dist/index.d.ts",
@@ -36,5 +36,9 @@
         "tollary",
         "api",
         "wrapper"
-    ]
+    ],
+    "publishConfig": {
+        "access": "public",
+        "@zerodev-ca:registry": "https://registry.npmjs.org/"
+    }
 }
