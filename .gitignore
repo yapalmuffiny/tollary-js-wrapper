@@ -1,0 +1,14 @@
+node_modules/
+package-lock.json
+dist/
+.env
+.DS_Store
+*.log
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.agent/
+.agents/
+.claude/
+.gemini/
+*.md.bak-*
