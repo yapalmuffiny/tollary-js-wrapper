@@ -1,6 +1,6 @@
 {
     "name": "@zerodev-ca/tollary-js-wrapper",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Unofficial Node.js wrapper for the Tollary API",
     "type": "module",
     "exports": {
