@@ -2,7 +2,6 @@
     "name": "tollary-js-wrapper",
     "version": "1.0.0",
     "description": "Node.js wrapper for the Tollary API",
-    "private": true,
     "type": "module",
     "exports": {
         "types": "./dist/index.d.ts",
@@ -28,5 +27,14 @@
         "globals": "^17.15.1",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.77.0"
-    }
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/yapalmuffiny/tollary-js-wrapper.git"
+    },
+    "keywords": [
+        "tollary",
+        "api",
+        "wrapper"
+    ]
 }
