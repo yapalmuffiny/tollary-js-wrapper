@@ -13,7 +13,7 @@ export class AddonsHelper {
     }
 
     async create(productId: number, fields: AddonFields) {
-        return (await this.#http.request<{ addon: Addon }>("POST", `/products/${productId}/addons`, { body: Http.form({ ...fields, file: await Http.file(fields.file) }) })).addon;
+        return (await this.#http.request<{ addon: Addon }>("POST", `/products/${productId}/addons`, { body: "file" in fields ? Http.form({ ...fields, file: await Http.file(fields.file) }) : fields })).addon;
     }
 
     async modify(productId: number, addonId: number, fields: AddonChanges) {

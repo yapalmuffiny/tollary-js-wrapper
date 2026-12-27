@@ -178,6 +178,18 @@ test("a failed large upload is removed", async () => {
     assert.deepEqual(calls.map(call => call.method), ["POST", "PUT", "DELETE"]);
 });
 
+test("extras are sent as a form and other addons as JSON", async () => {
+    reply = () => ({ body: { message: "Addon created!", addon: { id: 3 } } });
+    await wrapper.products().addons().create(42, { name: "Languages", price: 3.99, file: new File(["x"], "x.zip") });
+    assert.equal((await form(calls[0])).get("name"), "Languages");
+    assert.equal((await wrapper.products().addons().create(42, { type: "license", price: 9.99, variant: "attribution_free" })).id, 3);
+    assert.equal(calls[1].body.toString(), '{"type":"license","price":9.99,"variant":"attribution_free"}');
+    await wrapper.products().addons().create(42, { type: "support", price: 9.99, entitlements: ["installation"], message_title: "Setup", message: "Hi {user}" });
+    assert.deepEqual(JSON.parse(calls[2].body.toString()).entitlements, ["installation"]);
+    await wrapper.products().addons().create(42, { type: "duration", price: 4.99, variant: 0 });
+    assert.equal(calls[3].body.toString(), '{"type":"duration","price":4.99,"variant":0}');
+});
+
 test("addon changes use PATCH without a file and POST with one", async () => {
     reply = () => ({ body: { addon: {} } });
     await wrapper.products().addons().modify(42, 3, { archived: true });

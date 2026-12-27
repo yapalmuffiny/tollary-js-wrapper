@@ -157,9 +157,20 @@ Every method returns a promise. Field names are the same as in the [API docs](ht
 | Method | What It Does |
 | --- | --- |
 | `list(productId)` | Addons of a product, archived ones included |
-| `create(productId, fields)` | Adds an extra |
+| `create(productId, fields)` | Adds an extra, enhanced support, a support period or a wider EULA |
 | `modify(productId, addonId, fields)` | Changes an addon, or replaces its file |
 | `delete(productId, addonId)` | Deletes an addon |
+
+The `type` field picks the kind of addon. Without it you add an extra, which needs a file.
+
+```js
+const addons = wrapper.products().addons();
+
+await addons.create(42, { name: "Extra Languages", price: 3.99, file: "languages.zip" });
+await addons.create(42, { type: "support", price: 9.99, entitlements: ["installation"], message_title: "Setup of {product}", message: "Hi {user}, which version do you use?" });
+await addons.create(42, { type: "duration", price: 4.99, variant: 365 });
+await addons.create(42, { type: "license", price: 14.99, variant: "attribution_free" });
+```
 
 ### Revenue Splits: `wrapper.products().splits()`
 

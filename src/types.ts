@@ -22,11 +22,13 @@ export type Image = {
 export type ProductImages = { cover: Image | null; media: Image[] };
 export type DescriptionImage = { message: string; url: string; bbcode: string };
 
+export type Entitlement = "installation" | "appearance" | "features" | "priority";
+
 export type ProductAddon = {
     id: number;
     type: "extra" | "support" | "duration" | "license";
     variant: string | number | null;
-    entitlements: unknown;
+    entitlements: Entitlement[] | null;
     name: string;
     description: string | null;
     price: number;
@@ -34,6 +36,11 @@ export type ProductAddon = {
 };
 
 export type Addon = ProductAddon & {
+    message_title: string | null;
+    message: string | null;
+    message_locked: boolean;
+    discord_server_id: number | null;
+    discord_role_id: string | null;
     sort: number;
     has_file: boolean;
     file_updated_at: string | null;
@@ -41,7 +48,8 @@ export type Addon = ProductAddon & {
     owners: number;
 };
 
-export type AddonFields = {
+export type ExtraFields = {
+    type?: "extra";
     name: string;
     price: number;
     description?: string | null;
@@ -49,7 +57,34 @@ export type AddonFields = {
     file: FileSource;
 };
 
-export type AddonChanges = Partial<AddonFields> & { archived?: boolean };
+export type SupportFields = {
+    type: "support";
+    price: number;
+    entitlements: Entitlement[];
+    message_title: string;
+    message: string;
+    message_locked?: boolean;
+    discord_server_id?: number | null;
+    discord_role_id?: string | null;
+};
+
+export type DurationFields = {
+    type: "duration";
+    price: number;
+    variant: 0 | 30 | 90 | 180 | 365 | 730;
+};
+
+export type LicenseFields = {
+    type: "license";
+    price: number;
+    variant: "standard" | "attribution_free";
+};
+
+export type AddonFields = ExtraFields | SupportFields | DurationFields | LicenseFields;
+
+export type ExtraChanges = Partial<Omit<ExtraFields, "type">> & { archived?: boolean };
+
+export type AddonChanges = ExtraChanges | (Partial<Omit<SupportFields, "type">> | Partial<Omit<DurationFields, "type">> | Partial<Omit<LicenseFields, "type">>) & { archived?: boolean; file?: undefined };
 
 type ProductDetails = {
     ai_details?: string | null;
